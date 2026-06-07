@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAFIVERSE - Keunggulan Digital</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="templatemo-nexaverse.css">
+    <style>
+        /* ===== PHOTO CUSTOMIZATION - Ganti URL gambar di sini ===== */
+        :root {
+            --img-ai-development:    url('images/ai-optimized-templates.jpg');
+            --img-web-apps:          url('images/coding-screen.jpg');
+            --img-mobile-apps:       url('images/ai-mobile-app.jpg');
+            --img-ux-design:         url('images/design-screen.jpg');
+            --img-brand-identity:    url('images/brand-identity.jpg');
+            --img-motion-design:     url('images/motion-design.jpg');
+            --img-digital-strategy:  url('images/digital-strategy.jpg');
+            --img-tech-audit:        url('images/tech-audit.jpg');
+            --img-process-opt:       url('images/process-optimized.jpg');
+            --img-support-247:       url('images/247-support.jpg');
+            --img-training:          url('images/training-center.jpg');
+            --img-managed:           url('images/managed-service.jpg');
+            --img-gallery-1:         url('images/coding-screen.jpg');
+            --img-gallery-2:         url('images/ai-mobile-app.jpg');
+            --img-gallery-3:         url('images/brand-identity.jpg');
+            --img-gallery-4:         url('images/managed-service.jpg');
+            --img-gallery-5:         url('images/ai-optimized-templates.jpg');
+            --img-gallery-6:         url('images/digital-strategy.jpg');
+            --img-about-team:        url('images/about-our-team.jpg');
+        }
+
+        /* Video & Maps embed container */
+        .embed-container {
+            width: 100%;
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            margin: 0;
+            line-height: 0;
+        }
+
+        .embed-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+
+        .video-section {
+            margin: 32px 0;
+        }
+
+        .video-section .embed-container {
+            aspect-ratio: 16/9;
+        }
+
+        .maps-section {
+            margin-top: 48px;
+            padding-top: 48px;
+            border-top: 1px solid rgba(255,255,255,0.07);
+        }
+
+        .maps-section .embed-container {
+            height: 420px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .maps-section h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.2rem;
+            color: #e0e0e0;
+            margin-bottom: 16px;
+        }
+
+        /* Auth area tidy up */
+        #authArea {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #userInfo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Outfit', sans-serif;
+            font-size: 13px;
+            color: rgba(255,255,255,0.5);
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Nav CTA / Login button override so it fits the grid naturally */
+        .nav-cta {
+            background: linear-gradient(135deg, #00f0ff, #ff00d4);
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 24px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            letter-spacing: 0.03em;
+        }
+
+        .nav-cta:hover {
+            opacity: 0.85;
+            transform: translateY(-1px);
+        }
+
+        /* Tidy the menu-grid bottom row (userInfo + authArea) */
+        .menu-grid #userInfo,
+        .menu-grid #authArea {
+            grid-column: 1 / -1;
+        }
+
+        /* Fix menu-grid so the last two items dont break layout */
+        @media (min-width: 640px) {
+            .menu-grid #userInfo {
+                grid-column: 1 / 3;
+                justify-self: end;
+                align-self: center;
+            }
+            .menu-grid #authArea {
+                grid-column: 3 / 4;
+                justify-self: start;
+                align-self: center;
+            }
+        }
+
+        /* Custom service image helper (uses CSS vars) */
+        .svc-img { width: 100%; height: 100%; object-fit: cover; }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader-ring"></div>
+        <div class="loading-text">Memuat Pengalaman Terbaik...</div>
+    </div>
+
+    <!-- Ambient Background -->
+    <div class="ambient-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Grid Overlay -->
+    <div class="grid-overlay"></div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <div class="header" id="mainHeader">
+            <div class="logo">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#00f0ff"/>
+                            <stop offset="100%" style="stop-color:#ff00d4"/>
+                        </linearGradient>
+                    </defs>
+                    <polygon points="50,5 95,30 95,70 50,95 5,70 5,30" fill="none" stroke="url(#logoGradient)" stroke-width="2"/>
+                    <polygon points="50,20 80,37 80,63 50,80 20,63 20,37" fill="none" stroke="url(#logoGradient)" stroke-width="1.5" opacity="0.6"/>
+                    <circle cx="50" cy="50" r="12" fill="url(#logoGradient)" opacity="0.3"/>
+                    <circle cx="50" cy="50" r="6" fill="url(#logoGradient)"/>
+                </svg>
+            </div>
+            <h1 class="brand-name">RAFIVERSE</h1>
+            <p class="tagline">Keunggulan Digital yang Sesungguhnya</p>
+        </div>
+
+        <!-- Menu Grid -->
+        <div class="menu-grid" id="menuGrid">
+            <div class="menu-item initial-load" data-section="introduction">
+                <div class="menu-badge">IN</div>
+                <div class="menu-title">Pengenalan</div>
+            </div>
+            <div class="menu-item initial-load" data-section="services">
+                <div class="menu-badge">LY</div>
+                <div class="menu-title">Layanan</div>
+            </div>
+            <div class="menu-item initial-load" data-section="gallery">
+                <div class="menu-badge">GL</div>
+                <div class="menu-title">Galeri</div>
+            </div>
+            <div class="menu-item initial-load" data-section="testimonials">
+                <div class="menu-badge">TM</div>
+                <div class="menu-title">Testimoni</div>
+            </div>
+            <div class="menu-item initial-load" data-section="about">
+                <div class="menu-badge">TK</div>
+                <div class="menu-title">Tentang Kami</div>
+            </div>
+            <div class="menu-item initial-load" data-section="contact">
+                <div class="menu-badge">HB</div>
+                <div class="menu-title">Hubungi Kami</div>
+            </div>
+            <p id="userInfo">Belum login</p>
+            <div id="authArea">
+                <button id="authBtn" class="nav-cta">Masuk</button>
+            </div>
+        </div>
+
+        <!-- Content Sections -->
+        <div id="contentArea">
+
+            <!-- =================== PENGENALAN =================== -->
+            <div class="content-section" id="introduction">
+                <div class="section-header-small">
+                    <div class="small-logo">
+                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="smallLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#00f0ff"/>
+                                    <stop offset="100%" style="stop-color:#ff00d4"/>
+                                </linearGradient>
+                            </defs>
+                            <polygon points="50,10 85,32 85,68 50,90 15,68 15,32" fill="none" stroke="url(#smallLogoGrad)" stroke-width="3"/>
+                            <circle cx="50" cy="50" r="10" fill="url(#smallLogoGrad)"/>
+                        </svg>
+                    </div>
+                    <div class="small-brand">
+                        <h3>RAFIVERSE</h3>
+                        <p>Keunggulan Digital</p>
+                    </div>
+                </div>
+                <button class="back-btn" onclick="backToMenu()">&#8592; Kembali ke Menu</button>
+
+                <!-- Hero Banner -->
+                <div class="intro-hero">
+                    <div class="intro-hero-content">
+                        <span class="intro-badge">Berdiri sejak 2020</span>
+                        <h1 class="intro-headline">Kami Membangun<br><span>Pengalaman Digital</span> yang Berkesan</h1>
+                        <p class="intro-subtext">Mengubah ide-ide visioner menjadi solusi digital yang kuat, lewat teknologi mutakhir dan kreativitas tanpa batas.</p>
+                        <div class="intro-cta-group">
+                            <button class="intro-cta-primary">Lihat Karya Kami</button>
+                            <button class="intro-cta-secondary">Tonton Showreel</button>
+                        </div>
+                    </div>
+                    <div class="intro-hero-visual">
+                        <div class="intro-floating-card card-1">
+                            <span class="card-icon">&#9889;</span>
+                            <span class="card-text">Sangat Cepat</span>
+                        </div>
+                        <div class="intro-floating-card card-2">
+                            <span class="card-icon">&#127919;</span>
+                            <span class="card-text">Presisi Piksel</span>
+                        </div>
+                        <div class="intro-floating-card card-3">
+                            <span class="card-icon">&#128274;</span>
+                            <span class="card-text">Aman dan Andal</span>
+                        </div>
+                        <div class="intro-orb"></div>
+                    </div>
+                </div>
+
+                <!-- Video Showreel -->
+                <div class="video-section">
+                    <div class="embed-container">
+                        <iframe width="1455" height="818"
+                            src="https://www.youtube.com/embed/7tz4Ya6gzG4"
+                            title="Cinematic Company Profile Business Video introduction"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+
+                <!-- Metrics Strip -->
+                <div class="intro-metrics">
+                    <div class="metric-item">
+                        <span class="metric-value" data-target="500">0</span>
+                        <span class="metric-label">Proyek Diselesaikan</span>
+                    </div>
+                    <div class="metric-divider"></div>
+                    <div class="metric-item">
+                        <span class="metric-value" data-target="98">0</span>
+                        <span class="metric-suffix">%</span>
+                        <span class="metric-label">Klien Setia</span>
+                    </div>
+                    <div class="metric-divider"></div>
+                    <div class="metric-item">
+                        <span class="metric-value" data-target="12">0</span>
+                        <span class="metric-label">Penghargaan Industri</span>
+                    </div>
+                    <div class="metric-divider"></div>
+                    <div class="metric-item">
+                        <span class="metric-value">24/7</span>
+                        <span class="metric-label">Dukungan Global</span>
+                    </div>
+                </div>
+
+                <!-- Core Values -->
+                <div class="intro-values">
+                    <div class="value-card">
+                        <div class="value-number">01</div>
+                        <h3>Inovasi Utama</h3>
+                        <p>Kami selalu mengadopsi teknologi terbaru dan terus mendorong batas kreativitas untuk menghadirkan solusi yang jadi standar baru di industri.</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-number">02</div>
+                        <h3>Berfokus pada Manusia</h3>
+                        <p>Setiap piksel, setiap interaksi, dirancang dengan mempertimbangkan pengguna nyata. Kami menciptakan pengalaman yang benar-benar disukai orang.</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-number">03</div>
+                        <h3>Berorientasi Hasil</h3>
+                        <p>Desain yang indah bertemu dampak yang terukur. Kami pantau, iterasi, dan optimalkan setiap hal yang benar-benar penting bagi bisnis Anda.</p>
+                    </div>
+                </div>
+
+                <!-- Tech Stack Preview -->
+                <div class="intro-tech">
+                    <p class="tech-label">Teknologi yang Kami Kuasai</p>
+                    <div class="tech-marquee">
+                        <div class="tech-track">
+                            <span class="tech-item">React</span>
+                            <span class="tech-item">Next.js</span>
+                            <span class="tech-item">Node.js</span>
+                            <span class="tech-item">Python</span>
+                            <span class="tech-item">TensorFlow</span>
+                            <span class="tech-item">AWS</span>
+                            <span class="tech-item">Flutter</span>
+                            <span class="tech-item">Figma</span>
+                            <span class="tech-item">React</span>
+                            <span class="tech-item">Next.js</span>
+                            <span class="tech-item">Node.js</span>
+                            <span class="tech-item">Python</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- =================== LAYANAN =================== -->
+            <div class="content-section" id="services">
+                <div class="section-header-small">
+                    <div class="small-logo">
+                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="smallLogoGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#00f0ff"/>
+                                    <stop offset="100%" style="stop-color:#ff00d4"/>
+                                </linearGradient>
+                            </defs>
+                            <polygon points="50,10 85,32 85,68 50,90 15,68 15,32" fill="none" stroke="url(#smallLogoGrad2)" stroke-width="3"/>
+                            <circle cx="50" cy="50" r="10" fill="url(#smallLogoGrad2)"/>
+                        </svg>
+                    </div>
+                    <div class="small-brand">
+                        <h3>RAFIVERSE</h3>
+                        <p>Keunggulan Digital</p>
+                    </div>
+                </div>
+                <button class="back-btn" onclick="backToMenu()">&#8592; Kembali ke Menu</button>
+
+                <div class="section-header">
+                    <h2 class="section-title">Layanan Kami</h2>
+                    <p class="section-subtitle">Solusi lengkap untuk era digital</p>
+                </div>
+
+                <div class="tabs-container">
+                    <div class="tab-buttons">
+                        <button class="tab-btn active" onclick="switchTab(this, 'development')">Pengembangan</button>
+                        <button class="tab-btn" onclick="switchTab(this, 'design')">Desain</button>
+                        <button class="tab-btn" onclick="switchTab(this, 'consulting')">Konsultasi</button>
+                        <button class="tab-btn" onclick="switchTab(this, 'support')">Dukungan</button>
+                    </div>
+
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="development">
+                            <div class="services-list">
+                                <div class="service-row">
+                                    <div class="service-row-icon">
+                                        <!-- Ganti src untuk mengubah gambar layanan AI Development -->
+                                        <img class="svc-img" src="images/ai-optimized-templates.jpg" alt="Pengembangan AI">
+                                    </div>
+                                    <div class="service-row-content">
+                                        <h4>Pengembangan AI</h4>
+                                        <p>Solusi AI khusus yang didukung machine learning dan neural network untuk otomasi cerdas dan analitik prediktif.</p>
+                                    </div>
+                                    <div class="service-row-arrow">&#8594;</div>
+                                </div>
+                                <div class="service-row">
+                                    <div class="service-row-icon">
+                                        <!-- Ganti src untuk mengubah gambar layanan Web Applications -->
+                                        <img class="svc-img" src="images/coding-screen.jpg" alt="Aplikasi Web">
+                                    </div>
+                                    <div class="service-row-content">
+                                        <h4>Aplikasi Web</h4>
+                                        <p>Aplikasi web responsif dan skalabel menggunakan framework modern seperti React, Vue, dan Next.js untuk performa terbaik.</p>
+                                    </div>
+                                    <div class="service-row-arrow">&#8594;</div>
+                                </div>
+                                <div class="service-row">
+                                    <div class="service-row-icon">
+                                        <!-- Ganti src untuk mengubah gambar layanan Mobile Apps -->
+                                        <img class="svc-img" src="images/ai-mobile-app.jpg" alt="Aplikasi Mobile">
+                                    </div>
+                                    <div class="service-row-content">
+                                        <h4>Aplikasi Mobile</h4>
+                                        <p>Solusi mobile native dan lintas platform untuk iOS dan Android yang menghadirkan pengalaman pengguna yang mulus.</p>
+                                    </div>
+                                    <div class="service-row-arrow">&#8594;</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tab-pane" id="design">
+                            <div class="services-list">
+                                <div class="service-row">
+                                    <div class="service-row-icon">
+                                        <!-- Ganti src untuk mengubah gambar layanan UX/UI Design -->
+                                        <img class="svc-img" src="images/design-screen.jpg" alt="Desain UX/UI">
+                                    </div>
+                                    <div class="service-row-content">
+                                        <h4>Desain UX/UI</h4>
+                                        <p>Antarmuka yang indah dan intuitif, memanjakan pengguna serta mendorong keterlibatan lewat prinsip desain berbasis riset.</p>
+                                    </div>
+                                    <div class="service-row-arrow">&#8594;</div>
+                                </div>
+                                <div class="service-row">
+                                    <div class="service-row-icon">
+                                        <!-- Ganti src untuk mengubah gambar layanan Brand Identity -->
+                                        <img class="svc-img" src="images/brand-identity.jpg" alt="Identitas Merek">
+                                    </div>
+                                    <div class="service-row-content">
+                                        <h4>Identitas Merek</h4>
+                                        <p>Paket branding lengkap meliputi logo, tipografi, sistem warna, dan panduan merek yang komprehensif.</p>
+                                    </div>
+                                    <div class="service-row-arrow">&#8594;</div>
+                                </div>
+                                <div class="service-row">
+                                    <div class="service-row-icon">
+                                        <!-- Ganti src untuk mengubah gambar layanan Motion Design -->
+                                        <img class="svc-img" src="images/motion-design.jpg" alt="Desain Gerak">
+                                    </div>
+                                    <div class="service-row-content">
+                                        <h4>Desain Gerak</h4>
+                                        <p>Animasi dan pengalaman interaktif yang memikat, membuat produk digital Anda terasa hidup dan berkesan.</p>
+                                    </div>
+                                    <div class="service-row-arrow">&#8594;</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tab-pane" id="consulting">
+                            <div class="services-list">
+                                <div class="service-row">
+                                    <div class="service-row-icon">
+                                        <!-- Ganti src untuk mengubah gambar layanan Digital Strategy -->
+                                        <img class="svc-img" src="images/digital-strategy.jpg" alt="Strategi Digital">
+                                    </div>
+                                    <div class="service-row-content">
+                                        <h4>Strategi Digital</h4>
+                                        <p>Perencanaan strategis untuk inisiatif transformasi digital yang menyelaraskan teknologi dengan tujuan bisnis Anda.</p>
+                                    </div>
+                                    <div class="service-row-arrow">&#8594;</div>
+                                </div>
+                                <div class="service-row">
+                                    <div class="service-row-icon">
+                                        <!-- Ganti src untuk mengubah gambar layanan Technology Audit -->
+                                        <img class="svc-img" src="images/tech-audit.jpg" alt="Audit Teknologi">
+                                    </div>
+                                    <div class="service-row-content">
+                                        <h4>Audit Teknologi</h4>
+                                        <p>Penilaian menyeluruh atas infrastruktur teknologi Anda untuk mengidentifikasi peluang dan mengoptimalkan performa.</p>
+                                    </div>
+                                    <div class="service-row-arrow">&#8594;</div>
+                                </div>
+                                <div class="service-row">
+                                    <div class="service-row-icon">
+                                        <!-- Ganti src untuk mengubah gambar layanan Process Optimization -->
+                                        <img class="svc-img" src="images/process-optimized.jpg" alt="Optimasi Proses">
+                                    </div>
+                                    <div class="service-row-content">
+                                        <h4>Optimasi Proses</h4>
+                                        <p>Sederhanakan alur kerja dengan otomasi dan praktik terbaik untuk efisiensi dan produktivitas yang maksimal.</p>
+                                    </div>
+                                    <div class="service-row-arrow">&#8594;</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tab-pane" id="support">
+                            <div class="services-list">
+                                <div class="service-row">
+                                    <div class="service-row-icon">
+                                        <!-- Ganti src untuk mengubah gambar layanan 24/7 Support -->
+                                        <img class="svc-img" src="images/247-support.jpg" alt="Dukungan 24/7">
+                                    </div>
+                                    <div class="service-row-content">
+                                        <h4>Dukungan 24/7</h4>
+                                        <p>Bantuan teknis dan pemeliharaan sepanjang waktu agar sistem Anda selalu berjalan lancar tanpa gangguan.</p>
+                                    </div>
+                                    <div class="service-row-arrow">&#8594;</div>
+                                </div>
+                                <div class="service-row">
+                                    <div class="service-row-icon">
+                                        <!-- Ganti src untuk mengubah gambar layanan Training -->
+                                        <img class="svc-img" src="images/training-center.jpg" alt="Pelatihan">
+                                    </div>
+                                    <div class="service-row-content">
+                                        <h4>Pelatihan dan Workshop</h4>
+                                        <p>Tingkatkan kemampuan tim Anda lewat sesi pelatihan yang dipandu para ahli, disesuaikan dengan teknologi yang Anda gunakan.</p>
+                                    </div>
+                                    <div class="service-row-arrow">&#8594;</div>
+                                </div>
+                                <div class="service-row">
+                                    <div class="service-row-icon">
+                                        <!-- Ganti src untuk mengubah gambar layanan Managed Services -->
+                                        <img class="svc-img" src="images/managed-service.jpg" alt="Layanan Terkelola">
+                                    </div>
+                                    <div class="service-row-content">
+                                        <h4>Layanan Terkelola</h4>
+                                        <p>Pengelolaan menyeluruh atas infrastruktur digital Anda agar operasional berjalan tanpa khawatir.</p>
+                                    </div>
+                                    <div class="service-row-arrow">&#8594;</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- =================== GALERI =================== -->
+            <div class="content-section" id="gallery">
+                <div class="section-header-small">
+                    <div class="small-logo">
+                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="smallLogoGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#00f0ff"/>
+                                    <stop offset="100%" style="stop-color:#ff00d4"/>
+                                </linearGradient>
+                            </defs>
+                            <polygon points="50,10 85,32 85,68 50,90 15,68 15,32" fill="none" stroke="url(#smallLogoGrad3)" stroke-width="3"/>
+                            <circle cx="50" cy="50" r="10" fill="url(#smallLogoGrad3)"/>
+                        </svg>
+                    </div>
+                    <div class="small-brand">
+                        <h3>RAFIVERSE</h3>
+                        <p>Keunggulan Digital</p>
+                    </div>
+                </div>
+                <button class="back-btn" onclick="backToMenu()">&#8592; Kembali ke Menu</button>
+
+                <div class="section-header">
+                    <h2 class="section-title">Portofolio Kami</h2>
+                    <p class="section-subtitle">Jelajahi karya-karya terbaru kami</p>
+                </div>
+
+                <div class="filter-buttons">
+                    <button class="filter-btn active" onclick="filterGallery('all', this)">Semua</button>
+                    <button class="filter-btn" onclick="filterGallery('web', this)">Web</button>
+                    <button class="filter-btn" onclick="filterGallery('mobile', this)">Mobile</button>
+                    <button class="filter-btn" onclick="filterGallery('branding', this)">Branding</button>
+                </div>
+
+                <div class="gallery-grid">
+                    <div class="gallery-item" data-category="web">
+                        <!-- Ganti src untuk mengubah foto galeri 1 -->
+                        <img src="images/coding-screen.jpg" alt="Proyek 1">
+                        <div class="gallery-overlay">
+                            <h4>Platform E-Commerce</h4>
+                            <p>Pengembangan Web</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="mobile">
+                        <!-- Ganti src untuk mengubah foto galeri 2 -->
+                        <img src="images/ai-mobile-app.jpg" alt="Proyek 2">
+                        <div class="gallery-overlay">
+                            <h4>Aplikasi Kesehatan</h4>
+                            <p>Pengembangan Mobile</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="branding">
+                        <!-- Ganti src untuk mengubah foto galeri 3 -->
+                        <img src="images/brand-identity.jpg" alt="Proyek 3">
+                        <div class="gallery-overlay">
+                            <h4>Identitas Merek</h4>
+                            <p>Desain dan Branding</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="web">
+                        <!-- Ganti src untuk mengubah foto galeri 4 -->
+                        <img src="images/managed-service.jpg" alt="Proyek 4">
+                        <div class="gallery-overlay">
+                            <h4>Dashboard Analitik</h4>
+                            <p>Aplikasi Web</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="mobile">
+                        <!-- Ganti src untuk mengubah foto galeri 5 -->
+                        <img src="images/ai-optimized-templates.jpg" alt="Proyek 5">
+                        <div class="gallery-overlay">
+                            <h4>Aplikasi Perbankan</h4>
+                            <p>Pengembangan Mobile</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="branding">
+                        <!-- Ganti src untuk mengubah foto galeri 6 -->
+                        <img src="images/digital-strategy.jpg" alt="Proyek 6">
+                        <div class="gallery-overlay">
+                            <h4>Branding Startup</h4>
+                            <p>Desain dan Identitas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- =================== TESTIMONI =================== -->
+            <div class="content-section" id="testimonials">
+                <div class="section-header-small">
+                    <div class="small-logo">
+                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="smallLogoGrad4" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#00f0ff"/>
+                                    <stop offset="100%" style="stop-color:#ff00d4"/>
+                                </linearGradient>
+                            </defs>
+                            <polygon points="50,10 85,32 85,68 50,90 15,68 15,32" fill="none" stroke="url(#smallLogoGrad4)" stroke-width="3"/>
+                            <circle cx="50" cy="50" r="10" fill="url(#smallLogoGrad4)"/>
+                        </svg>
+                    </div>
+                    <div class="small-brand">
+                        <h3>RAFIVERSE</h3>
+                        <p>Keunggulan Digital</p>
+                    </div>
+                </div>
+                <button class="back-btn" onclick="backToMenu()">&#8592; Kembali ke Menu</button>
+
+                <div class="section-header">
+                    <h2 class="section-title">Kata Klien Kami</h2>
+                    <p class="section-subtitle">Pengalaman nyata dari mereka yang sudah bekerja sama dengan kami</p>
+                </div>
+
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">Bekerja sama dengan RAFIVERSE benar-benar mengubah kehadiran digital kami. Pendekatan inovatif mereka dan perhatian pada detail melampaui ekspektasi kami di setiap tahap.</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <!-- Ganti src untuk mengubah foto testimoni 1 -->
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop" alt="Klien 1">
+                            </div>
+                            <div class="author-info">
+                                <h5>Michael Chen</h5>
+                                <p>CEO, TechVentures</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">Keahlian tim dalam desain UX membantu kami membangun aplikasi yang benar-benar disukai pengguna. Metrik keterlibatan kami naik hingga 200 persen.</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <!-- Ganti src untuk mengubah foto testimoni 2 -->
+                                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop" alt="Klien 2">
+                            </div>
+                            <div class="author-info">
+                                <h5>Sarah Johnson</h5>
+                                <p>Product Director, InnovateCo</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">Dari strategi hingga eksekusi, RAFIVERSE menghasilkan hasil yang luar biasa. Komitmen mereka terhadap kualitas tidak tertandingi di industri ini.</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <!-- Ganti src untuk mengubah foto testimoni 3 -->
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop" alt="Klien 3">
+                            </div>
+                            <div class="author-info">
+                                <h5>David Park</h5>
+                                <p>Founder, StartupHub</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">Solusi AI yang mereka bangun untuk kami telah merevolusi operasional bisnis. Efisiensi kami meningkat 40 persen sejak implementasi dilakukan.</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <!-- Ganti src untuk mengubah foto testimoni 4 -->
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&h=200&fit=crop" alt="Klien 4">
+                            </div>
+                            <div class="author-info">
+                                <h5>Emily Zhang</h5>
+                                <p>COO, DataFlow Inc</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- =================== TENTANG KAMI =================== -->
+            <div class="content-section" id="about">
+                <div class="section-header-small">
+                    <div class="small-logo">
+                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="smallLogoGrad5" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#00f0ff"/>
+                                    <stop offset="100%" style="stop-color:#ff00d4"/>
+                                </linearGradient>
+                            </defs>
+                            <polygon points="50,10 85,32 85,68 50,90 15,68 15,32" fill="none" stroke="url(#smallLogoGrad5)" stroke-width="3"/>
+                            <circle cx="50" cy="50" r="10" fill="url(#smallLogoGrad5)"/>
+                        </svg>
+                    </div>
+                    <div class="small-brand">
+                        <h3>RAFIVERSE</h3>
+                        <p>Keunggulan Digital</p>
+                    </div>
+                </div>
+                <button class="back-btn" onclick="backToMenu()">&#8592; Kembali ke Menu</button>
+
+                <div class="section-header">
+                    <h2 class="section-title">Tentang Kami</h2>
+                    <p class="section-subtitle">Cerita, misi, dan nilai-nilai kami</p>
+                </div>
+
+                <div class="about-content">
+                    <div class="about-text">
+                        <h3>Pelopor Inovasi Digital</h3>
+                        <p>Berdiri sejak 2020, RAFIVERSE tumbuh dari tim kecil yang penuh semangat menjadi agensi digital terkemuka. Kami percaya bahwa batas selalu bisa dilampaui, dan setiap solusi yang kami buat bisa membuat perbedaan nyata.</p>
+                        <p>Tim kami yang beragam membawa keahlian dari bidang desain, pengembangan, AI, dan strategi untuk menghadirkan solusi holistik yang mendorong pertumbuhan bisnis dan keterlibatan pengguna.</p>
+                        <p>Kami bukan sekadar membangun produk, kami ikut membentuk masa depan pengalaman digital.</p>
+                        <p>Temukan template web bertenaga AI dari <a href="https://templatemo.com" rel="nofollow" target="_blank">TemplateMo</a>. Maksimalkan produktivitas dengan platform timer di <a href="https://timermo.com" rel="nofollow" target="_blank">TimerMo</a>. Desain lebih keren dengan stiker vektor dari <a href="https://www.vectorsticker.com" rel="nofollow" target="_blank">VectorSticker</a>.</p>
+                    </div>
+                    <div class="about-image">
+                        <!-- Ganti src untuk mengubah foto tim -->
+                        <img src="images/about-our-team.jpg" alt="Tim Kami">
+                    </div>
+                </div>
+            </div>
+
+            <!-- =================== HUBUNGI KAMI =================== -->
+            <div class="content-section" id="contact">
+                <div class="section-header-small">
+                    <div class="small-logo">
+                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="smallLogoGrad6" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#00f0ff"/>
+                                    <stop offset="100%" style="stop-color:#ff00d4"/>
+                                </linearGradient>
+                            </defs>
+                            <polygon points="50,10 85,32 85,68 50,90 15,68 15,32" fill="none" stroke="url(#smallLogoGrad6)" stroke-width="3"/>
+                            <circle cx="50" cy="50" r="10" fill="url(#smallLogoGrad6)"/>
+                        </svg>
+                    </div>
+                    <div class="small-brand">
+                        <h3>RAFIVERSE</h3>
+                        <p>Keunggulan Digital</p>
+                    </div>
+                </div>
+                <button class="back-btn" onclick="backToMenu()">&#8592; Kembali ke Menu</button>
+
+                <div class="section-header">
+                    <h2 class="section-title">Hubungi Kami</h2>
+                    <p class="section-subtitle">Yuk, wujudkan sesuatu yang luar biasa bersama</p>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="contact-form">
+                        <div class="form-group">
+                            <input type="text" placeholder="Nama Anda">
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Email Anda">
+                        </div>
+                        <div class="form-group">
+                            <input type="text" placeholder="Perihal">
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Pesan Anda"></textarea>
+                        </div>
+                        <button class="submit-btn">Kirim Pesan</button>
+                    </div>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <div class="contact-icon">&#128205;</div>
+                            <div class="contact-details">
+                                <h4>Lokasi</h4>
+                                <p>Jl. Sidobali No. 1</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">&#128231;</div>
+                            <div class="contact-details">
+                                <h4>Email</h4>
+                                <p>hello@RAFIVERSE.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">&#128222;</div>
+                            <div class="contact-details">
+                                <h4>Telepon</h4>
+                                <p>+62 895-3877-70907</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Google Maps embed -->
+                <div class="maps-section">
+                    <h3>Temukan Kami di Sini</h3>
+                    <div class="embed-container">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4863.919530780536!2d110.39281007588657!3d-7.800444677432675!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a57669d43fe55%3A0x75fae1bb400d4da5!2sSMA%20Negeri%208%20Yogyakarta!5e1!3m2!1sen!2sid!4v1779330794495!5m2!1sen!2sid"
+                            width="600"
+                            height="450"
+                            style="border:0;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer" id="mainFooter">
+            <p>&copy; 2026 RAFIVERSE. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="templatemo-nexa-scripts.js"></script>
+    <script src="login/js/welcome.js"></script>
+
+</body>
+</html>
